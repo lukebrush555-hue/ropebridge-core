@@ -54,7 +54,7 @@
   @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
   @media (prefers-reduced-motion: reduce){
     .pane.active{ animation:none; } .approach-line{ animation:none !important; }
-    .stat-tile .count.pop, .trophy-unlock.show{ animation:none !important; }
+    .rep-count.pop, .trophy-unlock.show{ animation:none !important; }
   }
   .toast{
     position:fixed; left:50%; width:min(448px, calc(100vw - 32px));
@@ -218,136 +218,174 @@
   .cta-sub{ text-align:center; font-size:13px; color:var(--phone-muted); margin-top:8px; }
   .cta-sub button{ font:inherit; font-weight:700; color:var(--green-bright); background:none; border:none; cursor:pointer; padding:6px 4px; min-height:36px;}
 
-  /* navigate pane */
-  .nav-pin{ background:var(--surface); color:var(--text); border:2px solid var(--line); border-radius:16px; padding:18px; margin-top:14px; position:relative; overflow:hidden; }
-  .nav-pin::after{ content:""; position:absolute; right:-34px; top:-34px; width:120px; height:120px; border-radius:50%;
-                   border:14px solid color-mix(in srgb, var(--color-1) 35%, transparent); }
-  .nav-pin .lbl{ font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--color-1); }
-  .nav-pin .big{ font-family:"Barlow Condensed",sans-serif; font-size:31px; line-height:1; text-transform:uppercase; margin:6px 0 4px; max-width:260px;}
-  .nav-pin .coords{ font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--muted); }
-  .handoff{ display:grid; gap:10px; margin-top:14px; }
-  .handoff button{
-    font:inherit; text-align:left; cursor:pointer; background:var(--phone-card); color:var(--phone-ink);
-    border:2px solid var(--phone-line); border-radius:14px; padding:14px 16px; min-height:56px;
-    display:flex; justify-content:space-between; align-items:center; gap:12px;
+  /* ===== roast page: big name, quiet pin, loud badges, then the list ===== */
+  .roast-top{ margin-top:2px; }
+  .roast-title-row{ display:flex; align-items:flex-start; gap:14px; }
+  .roast-head{ flex:1; min-width:0; }
+  .roast-head h3{
+    font-family:"Barlow Condensed",sans-serif; font-size:41px; line-height:.92;
+    text-transform:uppercase; margin:0; color:var(--text); letter-spacing:.01em;
   }
-  .handoff button:hover{ border-color:var(--green-bright); }
-  .handoff .t{ font-weight:800; font-size:16px; } .handoff .d{ color:var(--phone-muted); font-size:13.5px; margin-top:1px;}
-  .handoff .arr{ font-size:20px; color:var(--green-bright); font-weight:800; }
+  .roast-head h3.long-name{ font-size:33px; }
+  .roast-head .name-rule{ width:64px; height:5px; border-radius:99px; background:var(--color-1); margin-top:8px; }
+  .status-dot{ width:11px; height:11px; border-radius:50%; flex:none; background:var(--color-1); box-shadow:0 0 0 4px color-mix(in srgb, var(--color-1) 22%, transparent); }
+  .status-dot.slow{ background:var(--warning); box-shadow:0 0 0 4px color-mix(in srgb, var(--warning) 22%, transparent); }
+  .status-dot.heavy{ background:var(--danger); box-shadow:0 0 0 4px color-mix(in srgb, var(--danger) 22%, transparent); }
 
-  /* ===== arrived / last page ===== */
-  .wait-head{ background:var(--surface); color:var(--text); border:2px solid color-mix(in srgb, var(--color-1) 45%, var(--surface)); border-radius:16px; padding:18px; margin-top:8px; }
-  .wait-head .lbl{ font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--muted);}
-  .wait-head h3{ font-family:"Barlow Condensed",sans-serif; font-size:42px; letter-spacing:.01em; line-height:.95; text-transform:uppercase; margin:4px 0 6px; color:var(--color-1);}
-  .wait-head p{ margin:0; font-size:15px; line-height:1.45; font-weight:600;}
-  .wait-timer{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:12px; border-top:2px dashed var(--line);
-               font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600;}
-  .wait-timer .clock{ font-size:20px; color:var(--color-1); }
+  /* pin: present in the corner, never the headline */
+  .pin-btn{
+    flex:none; width:60px; min-height:66px; cursor:pointer; font:inherit;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    background:var(--surface); color:var(--color-1);
+    border:2px solid var(--line); border-radius:16px; padding:8px 4px;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  .pin-btn svg{ width:29px; height:29px; }
+  .pin-btn span{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .pin-btn:hover, .pin-btn:active{ border-color:color-mix(in srgb, var(--color-1) 60%, var(--line)); }
+  .pin-btn:active{ transform:scale(.97); }
 
-  .section-head{ margin:26px 0 4px; }
-  .section-head h4{ font-family:"Barlow Condensed",sans-serif; font-size:27px; line-height:1; text-transform:uppercase; margin:0; color:var(--text); }
-  .section-head p{ margin:4px 0 0; color:var(--phone-muted); font-size:14.5px; line-height:1.45; font-weight:600; }
+  /* copy / save: secondary utility line under the header */
+  .pin-meta{
+    display:flex; align-items:center; gap:6px 8px; flex-wrap:nowrap; margin-top:7px;
+    font-size:12.5px; font-weight:600; color:var(--muted);
+  }
+  .pin-meta .status-inline{ display:inline-flex; align-items:center; gap:8px; font-weight:700; white-space:nowrap; }
+  .pin-meta .spacer{ display:none; }
+  .pin-meta #copyBtn{ margin-left:auto; }
+  .pin-meta button{
+    font:inherit; font-size:12px; font-weight:700; cursor:pointer; min-height:36px; white-space:nowrap; padding:6px 0;
+    background:none; border:none; color:var(--muted);
+    text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line);
+  }
+  .pin-meta button:hover{ color:var(--color-1); }
 
-  /* stats grid */
-  .stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
-  .stat-tile{
-    font:inherit; text-align:left; cursor:pointer; color:var(--phone-ink);
-    background:var(--phone-card); border:2px solid var(--phone-line); border-radius:16px;
-    padding:14px; min-height:132px; display:flex; flex-direction:column; gap:8px;
+  /* yard badges: the trophy row under the name */
+  .badge-row{ margin-top:9px; }
+  .badge-row .badge-lbl{
+    font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em;
+    text-transform:uppercase; font-weight:600; color:var(--muted);
+    display:flex; align-items:center; gap:7px; margin-bottom:7px;
+  }
+  .badge-row .badge-lbl svg{ width:16px; height:16px; color:var(--warning); }
+  .badges{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .badge{ text-align:center; min-width:0; display:flex; flex-direction:column; align-items:center; }
+  .badge-medal{
+    width:60px; height:60px; margin:0 auto; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(var(--warning) calc(var(--p, 0) * 1%), var(--line) 0);
+  }
+  .badge-medal .badge-inner{
+    width:51px; height:51px; border-radius:50%; display:grid; place-items:center;
+    background:var(--surface); color:var(--warning);
+  }
+  .badge-medal svg{ width:28px; height:28px; }
+  .badge.earned .badge-medal{ background:var(--warning); }
+  .badge.earned .badge-inner{ background:var(--warning); color:var(--on-accent); }
+  .badge .badge-name{
+    font-family:"Barlow Condensed",sans-serif; font-size:16.5px; font-weight:700;
+    text-transform:uppercase; line-height:1.02; margin-top:6px; color:var(--text);
+  }
+  .badge .badge-count{ font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; color:var(--muted); margin-top:auto; padding-top:3px; }
+  .badge.earned .badge-count{ color:var(--warning); }
+
+  .rep-ico{ width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center; border:2px solid var(--line); color:var(--muted); }
+  .rep-ico svg{ width:25px; height:25px; }
+  .rep-ico.roast, .rep-ico.funny{ color:var(--warning); border-color:color-mix(in srgb, var(--warning) 55%, var(--line)); background:color-mix(in srgb, var(--warning) 8%, transparent); }
+  .rep-ico.attaboy{ color:var(--color-1); border-color:color-mix(in srgb, var(--color-1) 55%, var(--line)); background:color-mix(in srgb, var(--color-1) 8%, transparent); }
+  .rep-progress{ height:6px; border-radius:99px; background:var(--line); margin-top:6px; overflow:hidden; }
+  .rep-progress i{ display:block; height:100%; background:var(--warning); border-radius:99px; transition:width .35s ease; }
+  .rep-progress.attaboy i{ background:var(--color-1); }
+  .rep-count{ font-family:"Barlow Condensed",sans-serif; font-size:36px; font-weight:700; line-height:.9; color:var(--text); font-variant-numeric:tabular-nums; }
+  .rep-count.pop{ animation:pop .32s ease; }
+  @keyframes pop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.3); color:var(--warning);} 100%{ transform:scale(1);} }
+
+  /* ROAST / ATTABOY: the choice, about a third down the screen */
+  .mode-row{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:13px; }
+  .mode-btn{
+    font:inherit; cursor:pointer; border-radius:16px; padding:11px 8px 10px; min-height:62px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+    font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:700;
+    letter-spacing:.03em; text-transform:uppercase; line-height:1;
+    background:transparent; color:var(--muted); border:2.5px solid var(--line);
+  }
+  .mode-btn svg{ width:21px; height:21px; }
+  .mode-btn .mode-top{ display:flex; align-items:center; gap:8px; }
+  .mode-btn .mode-sub{ font-family:"Barlow",sans-serif; font-size:12px; font-weight:700; letter-spacing:0; text-transform:none; opacity:.85; }
+  .mode-btn.roast svg{ color:var(--warning); }
+  .mode-btn.attaboy svg{ color:var(--color-1); }
+  .mode-btn.roast.selected{ background:var(--warning); border-color:var(--warning); color:var(--on-accent); }
+  .mode-btn.attaboy.selected{ background:var(--color-1); border-color:var(--color-1); color:var(--on-accent); }
+  .mode-btn.selected svg{ color:var(--on-accent); }
+  .mode-btn:active{ transform:scale(.98); }
+
+  @media (max-height:720px){
+    .roast-head h3{ font-size:35px; }
+    .roast-head h3.long-name{ font-size:29px; }
+    .pin-btn{ min-height:58px; } .pin-btn svg{ width:25px; height:25px; }
+    .badge-medal{ width:52px; height:52px; }
+    .badge-medal .badge-inner{ width:44px; height:44px; }
+    .badge-medal svg{ width:24px; height:24px; }
+    .badge .badge-name{ font-size:15px; }
+    .mode-btn{ min-height:56px; font-size:25px; }
+    .rep-tag{ min-height:72px; }
+  }
+
+  .section-head{ margin:28px 0 4px; }
+  .section-head h4{ font-family:"Barlow Condensed",sans-serif; font-size:29px; line-height:1; text-transform:uppercase; margin:0; color:var(--text); }
+  .section-head p{ margin:5px 0 0; color:var(--phone-muted); font-size:14.5px; line-height:1.45; font-weight:600; }
+
+  /* the list under ROAST/ATTABOY: known-for rows, tap = +1 on the yard */
+  .list-intro{ margin:12px 2px 0; font-size:13.5px; font-weight:700; color:var(--muted); line-height:1.4; }
+  .list-intro b{ color:var(--text); }
+  .rep-tags{ display:grid; gap:9px; margin-top:11px; }
+  .rep-tag{
+    font:inherit; text-align:left; cursor:pointer; color:var(--phone-ink); width:100%;
+    background:var(--phone-card); border:2px solid var(--phone-line); border-radius:14px;
+    padding:11px 13px; min-height:78px; display:flex; align-items:center; gap:12px;
     -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none;
   }
-  .stat-tile{ transition:border-color .2s ease; }
-  .stat-tile:hover{ border-color:color-mix(in srgb, var(--muted) 45%, var(--phone-line)); }
-  .stat-tile:active{ transform:scale(.98); }
-  .stat-tile .tile-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
-  .stat-ico{
-    width:44px; height:44px; border-radius:12px; flex:none; display:grid; place-items:center;
-    border:2px solid var(--phone-line); color:var(--muted);
-    background:color-mix(in srgb, var(--muted) 6%, transparent);
+  .rep-tag:active{ transform:scale(.99); }
+  .rep-tag .grow{ flex:1; min-width:0; }
+  .rep-tag .t-name{ font-weight:800; font-size:15.5px; line-height:1.2; display:block; }
+  .rep-tag .t-name .bang{ color:var(--warning); }
+  .rep-tag .t-sub{ color:var(--phone-muted); font-size:12.5px; font-weight:600; line-height:1.3; display:block; margin-top:2px; }
+  .rep-tag .t-bench{ font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600; color:var(--muted); display:block; margin-top:5px; }
+  .rep-tag .t-right{ flex:none; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+  .rep-tag .t-plus{
+    font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600; color:var(--muted);
+    border:1.5px solid var(--line); border-radius:999px; padding:2px 8px;
   }
-  .stat-ico svg{ width:26px; height:26px; }
-  .stat-tile .count{
-    font-family:"Barlow Condensed",sans-serif; font-size:42px; font-weight:700; line-height:.9;
-    font-variant-numeric:tabular-nums; color:var(--text);
-  }
-  .stat-tile .count.pop{ animation:pop .32s ease; }
-  @keyframes pop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.28); color:var(--green-bright);} 100%{ transform:scale(1);} }
-  .stat-tile .stat-label{ font-weight:800; font-size:15px; line-height:1.2; }
-  .stat-tile .stat-label .spotted{
-    display:block; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em;
-    color:var(--muted); margin-bottom:2px;
-  }
-  .stat-tile .tap-hint{
-    margin-top:auto; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--phone-muted); display:flex; align-items:center; gap:6px;
-  }
-  .stat-tile .tap-hint::before{ content:"+1"; font-weight:600; color:var(--muted); letter-spacing:0; font-size:12px; }
-  .stat-tile.just-tapped{ border-color:var(--color-1); }
-  .stat-tile.just-tapped .count{ color:var(--color-1); }
-  .stat-tile.just-tapped .stat-ico{ border-color:var(--color-1); color:var(--color-1);
-    background:color-mix(in srgb, var(--color-1) 10%, transparent); }
-  .stat-tile.just-tapped .tap-hint::before{ color:var(--color-1); }
+  .rep-tag.tapped.roast, .rep-tag.tapped.funny{ border-color:color-mix(in srgb, var(--warning) 70%, var(--line)); }
+  .rep-tag.tapped.roast .t-plus, .rep-tag.tapped.funny .t-plus{ color:var(--warning); border-color:var(--warning); }
+  .rep-tag.tapped.attaboy{ border-color:color-mix(in srgb, var(--color-1) 70%, var(--line)); }
+  .rep-tag.tapped.attaboy .t-plus{ color:var(--color-1); border-color:var(--color-1); }
 
-  /* trophy strip + unlock */
-  .trophy-strip{
-    margin-top:12px; background:var(--ink-panel); color:var(--text);
-    border:2px solid var(--line); border-radius:16px; padding:16px;
-  }
-  .trophy-strip h5{
-    margin:0 0 12px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:8px;
-  }
-  .trophy-strip h5 svg{ width:18px; height:18px; }
-  .trophy-row{ display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1.5px dashed var(--line); }
-  .trophy-row:first-of-type{ border-top:none; padding-top:0; }
-  .trophy-ico{ width:38px; height:38px; border-radius:10px; flex:none; display:grid; place-items:center;
-    border:2px solid var(--line); color:var(--muted); }
-  .trophy-ico svg{ width:22px; height:22px; }
-  .trophy-row .grow{ flex:1; min-width:0; }
-  .trophy-row .t-name{ font-weight:800; font-size:15px; line-height:1.2; }
-  .trophy-row .t-sub{ color:var(--muted); font-size:13px; margin-top:1px; }
-  .trophy-row .t-count{ font-family:"Barlow Condensed",sans-serif; font-size:30px; font-weight:700; line-height:1; color:var(--text); font-variant-numeric:tabular-nums; }
-  .trophy-progress{ height:7px; border-radius:99px; background:var(--line); margin-top:7px; overflow:hidden; }
-  .trophy-progress i{ display:block; height:100%; background:var(--color-1); border-radius:99px; transition:width .35s ease; }
+  /* trophy unlock banner */
   .trophy-unlock{
     display:none; margin-top:12px; background:var(--yellow); color:var(--yellow-ink);
     border-radius:16px; padding:16px; align-items:center; gap:14px;
   }
+  .trophy-unlock.attaboy{ background:var(--color-1); }
   .trophy-unlock.show{ display:flex; animation:unlock .45s ease; }
   @keyframes unlock{ 0%{ transform:scale(.94); opacity:0;} 60%{ transform:scale(1.02);} 100%{ transform:scale(1); opacity:1;} }
   .trophy-unlock .u-ico{ width:52px; height:52px; border-radius:14px; flex:none; display:grid; place-items:center;
     border:2.5px solid var(--yellow-ink); }
   .trophy-unlock .u-ico svg{ width:30px; height:30px; }
   .trophy-unlock .u-lbl{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; }
-  .trophy-unlock .u-name{ font-family:"Barlow Condensed",sans-serif; font-size:27px; font-weight:700; line-height:1; text-transform:uppercase; margin:2px 0; }
+  .trophy-unlock .u-name{ font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:700; line-height:1; text-transform:uppercase; margin:2px 0; }
   .trophy-unlock .u-sub{ font-size:14px; font-weight:600; line-height:1.35; }
 
-  /* warn tags */
-  .warn-group{ margin-top:16px; }
-  .warn-group h6{
-    margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.13em;
-    text-transform:uppercase; color:var(--phone-muted);
-  }
-  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
-  .warn-tag{
-    font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; min-height:44px;
-    border-radius:999px; padding:9px 15px; border:2px solid var(--phone-line);
-    background:var(--phone-card); color:var(--phone-ink);
-    display:inline-flex; align-items:center; gap:7px; touch-action:manipulation;
-  }
-  .warn-tag svg{ width:16px; height:16px; flex:none; display:none; }
-  .warn-tag:hover{ border-color:color-mix(in srgb, var(--muted) 45%, var(--phone-line)); }
-  .warn-tag.reported{ background:var(--yellow); border-color:var(--yellow); color:var(--yellow-ink); }
-  .warn-tag.reported svg{ display:block; }
   .reported-count{ font-size:13.5px; font-weight:700; color:var(--phone-muted); margin-top:12px; }
   .reported-count b{ color:var(--amber); }
-  .inline-form{ display:flex; gap:8px; margin-top:10px; }
+  .inline-form{ display:flex; gap:8px; margin-top:12px; }
   .inline-form .note-input{ flex:1; min-width:0; }
   .inline-form button{
     font:inherit; font-weight:800; font-size:15px; cursor:pointer; flex:none;
     background:var(--color-1); color:var(--on-accent); border:none; border-radius:14px;
     padding:0 18px; min-height:56px;
   }
+  .inline-form button.roast-add{ background:var(--warning); }
 
   /* rotating funny question */
   .answers{ display:grid; gap:10px; margin-top:12px; }
@@ -426,40 +464,26 @@
     <div id="packetBody"></div>
   </div>
 
-  <!-- STEP 4 · NAVIGATE -->
-  <div class="pane" data-pane="navigate">
-    <button class="backlink" type="button" data-go="packet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to packet</button>
-    <h3 class="title">Roll to the<br>truck entrance</h3>
-    <div class="nav-pin">
-      <div class="lbl">Destination pin</div>
-      <div class="big" id="navPinName">Truck entrance</div>
-      <div class="coords" id="navPinCoords">—</div>
-    </div>
-    <div class="handoff">
-      <button type="button" id="gpsBtn">
-        <span><span class="t">Open in truck GPS</span><span class="d" style="display:block">Gate pin, not the street address</span></span>
-        <span class="arr">→</span>
-      </button>
-      <button type="button" id="copyBtn">
-        <span><span class="t">Text the packet to myself</span><span class="d" style="display:block">Plain-text summary for the cab</span></span>
-        <span class="arr">⧉</span>
-      </button>
-      <button type="button" id="saveBtn">
-        <span><span class="t">Save for arrival</span><span class="d" style="display:block">Available with no signal at the gate</span></span>
-        <span class="arr" id="saveArr">↓</span>
-      </button>
-    </div>
-    <button class="big-btn yellow" type="button" data-go="waiting" style="margin-top:22px">I've arrived — I'm waiting →</button>
-  </div>
-
-  <!-- STEP 5 · ARRIVED -->
+  <!-- STEP 4 · ROAST (pin lives in the corner here; no separate pin page) -->
   <div class="pane" data-pane="waiting">
-    <button class="backlink" type="button" id="waitingBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="waitingBackLabel">Back</span></button>
-    <div class="wait-head">
-      <div class="lbl" id="waitHeadPlace">Live load</div>
-      <h3>We take care<br>of our own</h3>
-      <p>Nobody's coming to fix this. Thirty seconds — tell the next guy what you saw.</p>
-      <div class="wait-timer"><span>TIME WAITING</span><span class="clock" id="waitClock">00:00</span></div>
+    <button class="backlink" type="button" id="waitingBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="waitingBackLabel">Back to packet</span></button>
+    <div class="roast-top">
+      <div class="roast-title-row">
+        <div class="roast-head">
+          <h3 id="roastYardName">—</h3>
+          <div class="name-rule" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="pin-btn" id="gpsBtn" aria-label="Open the truck entrance pin in maps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>
+          <span>Pin</span>
+        </button>
+      </div>
+      <div class="pin-meta">
+        <span class="status-inline"><span class="status-dot" id="roastStatusDot"></span><span id="roastStatusText">—</span></span>
+        <span class="spacer"></span>
+        <button type="button" id="copyBtn">Copy packet</button>
+        <button type="button" id="saveBtn"><span id="saveLabel">Save for arrival</span> <span id="saveArr">↓</span></button>
+      </div>
     </div>
     <div id="arrivedBody"></div>
   </div>
@@ -467,8 +491,8 @@
 </div><!-- /viewport -->
 
 <div class="cta-bar" id="ctaBar">
-  <button class="big-btn" type="button" data-go="navigate">Navigate to truck entrance →</button>
-  <div class="cta-sub">Already there? <button type="button" data-go="waiting">Report conditions instead</button></div>
+  <button class="big-btn" type="button" data-go="waiting">Get pin to truck entrance →</button>
+  <div class="cta-sub">Already there? <button type="button" data-go="waiting">Roast it or attaboy it</button></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -601,27 +625,99 @@
     check: icon('<path d="M4.5 12.5l5 5L19.5 7"/>'),
     /* medal */
     medal: icon('<circle cx="12" cy="14.5" r="5.5"/><path d="M9 9.8L6.5 3.5h4L12 7l1.5-3.5h4L15 9.8"/><path d="M12 11.8l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 13.9l2-.3.9-1.8z"/>'),
+    /* flame (roast) */
+    flame: icon('<path d="M12 21c-3.6 0-6.5-2.6-6.5-6.2 0-2.5 1.4-4.4 2.8-6C9.6 7.3 11 5.6 11.4 3c2.6 1.7 4.1 4.2 4.1 6.8 0 .8-.1 1.5-.4 2.2.7-.6 1.3-1.4 1.7-2.4 1.2 1.4 1.9 3.1 1.9 5 0 3.7-2.9 6.4-6.7 6.4z"/>'),
+    /* high-vis vest */
+    vest: icon('<path d="M9 3.5L4.5 6 6 20.5h12L19.5 6 15 3.5a3.2 3.2 0 0 1-6 0z"/><path d="M5.6 11h12.8M6.2 16h11.6"/>'),
+    /* door */
+    door: icon('<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3.5 21h17"/><circle cx="15" cy="12" r="1" fill="currentColor" stroke="none"/>'),
+    /* pothole */
+    pothole: icon('<ellipse cx="12" cy="15" rx="7.5" ry="3.6"/><ellipse cx="12" cy="15" rx="3.6" ry="1.7"/><path d="M5 8.5l2.5 2M19 8.5l-2.5 2M12 5v3"/>'),
+    /* map pin, plain */
+    pinPlain: icon('<path d="M12 21s-6.5-5.4-6.5-10.2A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.8C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/>'),
     /* flag */
     flag: icon('<path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 12 0v8c-5 2-8-2-12 0"/>')
   };
 
-  /* ---------------- Stats ---------------- */
-  var STATS = [
-    { id:"wrongGate", icon:"gate",   label:"Sent to wrong gate",        count:49,  trophy:"Wrong gates survived", rank:"Seasoned" },
-    { id:"wrongLoc",  icon:"pin",    label:"Sent to wrong location",    count:11 },
-    { id:"spotted2",  icon:"eye",    label:"Rookie backed in 2x",       count:23,  spotted:true },
-    { id:"spotted3",  icon:"eye2",   label:"Rookie backed in 3x",       count:7,   spotted:true },
-    { id:"satHours",  icon:"clock",  label:"Sat here for hours",        count:18 },
-    { id:"firstTry",  icon:"target", label:"First-try back-in",         count:203, trophy:"First-try back-ins", rank:"No pull-ups" }
-  ];
-
-  /* ---------------- Warn-the-next-guy tags ---------------- */
-  var WARN_GROUPS = [
-    { name:"Approach", tags:["Entrance easy to miss","GPS pin is wrong","Tight turn","Trucks stacked on the road"] },
-    { name:"Yard",     tags:["Lot's a minefield","Trailers everywhere — no room to swing","Ice / mud / standing water"] },
-    { name:"Dock",     tags:["Door tight — obstacles close","Dock locks stick","No dock light — backing in blind"] },
-    { name:"Check-in", tags:["Guard's slow","Paperwork circus","Lumper cash only","They'll turn you away early"] }
-  ];
+  /* ---------------- The yard's reputation ----------------
+     Trophies belong to the YARD, not the driver. Roasts and attaboys
+     both count toward benchmarks; hitting one earns the yard a trophy
+     name drivers can repeat. Top three = what this yard is known for:
+     two that save the next guy, then something funny. */
+  var YARD_REP = {
+    keystone: [
+      { id:"wrongGate", mode:"roast", icon:"gate", top:true, label:"Sent to wrong gate",
+        flavor:"Don't be #50 — use the pin above.", count:49, benchmark:50, trophy:"Gate Maze" },
+      { id:"vest", mode:"roast", icon:"vest", top:true, label:"Sent back for a high-vis vest",
+        flavor:"Grab yours before check-in.", count:118, benchmark:125, trophy:"Vest Police" },
+      { id:"rookies", mode:"funny", icon:"eye", top:true, label:"Rookies spotted",
+        flavor:"We were all rookies once. Mostly.", count:30, benchmark:50, trophy:"Rookie Watch" },
+      { id:"minefield", mode:"roast", icon:"pothole", label:"Lot's a minefield",
+        flavor:"Potholes everywhere — take it slow.", count:86, benchmark:100, trophy:"Minefield" },
+      { id:"wrongDoor", mode:"roast", icon:"door", label:"Sent to the wrong door",
+        flavor:"Door numbers lie. Ask twice.", count:37, benchmark:50, trophy:"Door Roulette" },
+      { id:"satHours", mode:"roast", icon:"clock", label:"Sat here for hours",
+        flavor:"Reefer time is not real time.", count:64, benchmark:75, trophy:"Detention Club" },
+      { id:"guardSlow", mode:"roast", icon:"clock", label:"Guard's slow",
+        flavor:"Seal number ready. Still waiting.", count:52, benchmark:75, trophy:"Shack Nap" },
+      { id:"firstTry", mode:"attaboy", icon:"target", label:"First-try back-in",
+        flavor:"No pull-ups. Textbook.", count:203, benchmark:250, trophy:"No Pull-Ups" },
+      { id:"fastCheckin", mode:"attaboy", icon:"check", label:"Fast check-in",
+        flavor:"Shack to door without the circus.", count:74, benchmark:100, trophy:"In and Out" },
+      { id:"stagingWorks", mode:"attaboy", icon:"flag", label:"Staging actually works",
+        flavor:"Rows C–F, like they said.", count:58, benchmark:75, trophy:"Staging That Works" },
+      { id:"guardHuman", mode:"attaboy", icon:"medal", label:"Guard was human",
+        flavor:"Knew the yard, pointed right.", count:41, benchmark:50, trophy:"Guard's a Good One" }
+    ],
+    fulfillment: [
+      { id:"wrongDoor", mode:"roast", icon:"door", top:true, label:"Sent to the wrong door",
+        flavor:"Check the kiosk printout twice.", count:67, benchmark:75, trophy:"Door Roulette" },
+      { id:"earlyTurn", mode:"roast", icon:"clock", top:true, label:"Turned away for being early",
+        flavor:"60+ min early? Kiosk says no.", count:93, benchmark:100, trophy:"Sixty-Minute Wall" },
+      { id:"rookies", mode:"funny", icon:"eye", top:true, label:"Rookies spotted",
+        flavor:"We were all rookies once. Mostly.", count:44, benchmark:50, trophy:"Rookie Watch" },
+      { id:"satHours", mode:"roast", icon:"clock", label:"Sat here for hours",
+        flavor:"Text updates, eventually.", count:71, benchmark:75, trophy:"Detention Club" },
+      { id:"paperwork", mode:"roast", icon:"warn", label:"Paperwork circus",
+        flavor:"Barcode, appointment, blood type.", count:46, benchmark:50, trophy:"Paperwork Circus" },
+      { id:"wrongGate", mode:"roast", icon:"gate", label:"Sent to wrong gate",
+        flavor:"Exit gate will not open for entry. Ask how we know.", count:28, benchmark:50, trophy:"Gate Maze" },
+      { id:"minefield", mode:"roast", icon:"pothole", label:"Lot's a minefield",
+        flavor:"Newer lot, older potholes.", count:19, benchmark:25, trophy:"Minefield" },
+      { id:"kioskFast", mode:"attaboy", icon:"check", label:"Kiosk was fast",
+        flavor:"Scan, print, rolling. No guard stop.", count:142, benchmark:150, trophy:"Kiosk Lightning" },
+      { id:"firstTry", mode:"attaboy", icon:"target", label:"First-try back-in",
+        flavor:"Far wall, one shot.", count:231, benchmark:250, trophy:"No Pull-Ups" },
+      { id:"plentyRoom", mode:"attaboy", icon:"flag", label:"Plenty of room to swing",
+        flavor:"Staging field actually has space.", count:88, benchmark:100, trophy:"Room to Breathe" },
+      { id:"textUpdates", mode:"attaboy", icon:"medal", label:"Text updates that work",
+        flavor:"Door ready means door ready.", count:63, benchmark:75, trophy:"Texts That Tell Truth" }
+    ],
+    cargo: [
+      { id:"minefield", mode:"roast", icon:"pothole", top:true, label:"Lot's a minefield",
+        flavor:"Crawl the fence line.", count:154, benchmark:175, trophy:"Minefield" },
+      { id:"satHours", mode:"roast", icon:"clock", top:true, label:"Sat here for hours",
+        flavor:"Live only. Bring snacks.", count:121, benchmark:125, trophy:"Detention Club" },
+      { id:"rookies", mode:"funny", icon:"eye", top:true, label:"Rookies spotted",
+        flavor:"We were all rookies once. Mostly.", count:57, benchmark:75, trophy:"Rookie Watch" },
+      { id:"queueStacked", mode:"roast", icon:"gate", label:"Queue stacked onto Airport Rd",
+        flavor:"Loop to parking instead of stacking in the turn lane.", count:88, benchmark:100, trophy:"Stacked" },
+      { id:"wrongGate", mode:"roast", icon:"gate", label:"Sent to wrong gate",
+        flavor:"ID and pickup number, every time — at the right shack.", count:39, benchmark:50, trophy:"Gate Maze" },
+      { id:"vest", mode:"roast", icon:"vest", label:"Sent back for a high-vis vest",
+        flavor:"It's in the cab. It's always in the cab.", count:31, benchmark:50, trophy:"Vest Police" },
+      { id:"wrongDoor", mode:"roast", icon:"door", label:"Sent to the wrong door",
+        flavor:"Cross-dock doors all look alike at 2 a.m.", count:22, benchmark:25, trophy:"Door Roulette" },
+      { id:"firstTry", mode:"attaboy", icon:"target", label:"First-try back-in",
+        flavor:"Nose-in staging, no drama.", count:118, benchmark:125, trophy:"No Pull-Ups" },
+      { id:"lumpersFast", mode:"attaboy", icon:"check", label:"Lumpers were fast",
+        flavor:"Floor load, gone before the coffee cooled.", count:66, benchmark:75, trophy:"Lumper Lightning" },
+      { id:"guardHuman", mode:"attaboy", icon:"medal", label:"Guard was human",
+        flavor:"Straight answers at the shack.", count:35, benchmark:50, trophy:"Guard's a Good One" },
+      { id:"coffeeWalk", mode:"attaboy", icon:"flag", label:"Coffee in walking distance",
+        flavor:"Four minutes from the lot. Civilized.", count:49, benchmark:50, trophy:"Civilized" }
+    ]
+  };
 
   /* ---------------- Rotating funny question ---------------- */
   var QUESTION_POOL = [
@@ -650,20 +746,30 @@
     step:"scan",
     dest:DESTINATIONS[0],
     destChosen:false,
-    waitStart:null,
-    waitingFrom:"navigate",
+    waitingFrom:"packet",
     saved:false,
-    stats:{},
-    reported:{},
-    customWarnings:[],
+    repCounts:{},          /* destId -> itemId -> count */
+    repTapped:{},          /* "destId:itemId" -> true, this visit */
+    repMode:"roast",       /* roast | attaboy */
+    customRep:[],          /* driver-added roast/attaboy lines */
+    lastUnlock:null,       /* trophy just earned by this yard */
+    lastRepTap:null,
     warningVotes:{},       /* packet warning id -> "still" | "fixed" */
     warningConfirmed:{},   /* packet warning id -> count */
     question:null,         /* drawn rotating question */
     questionAnswer:null,
-    lastStat:null,        /* most recently tapped stat tile: the one green tile */
     note:""
   };
-  STATS.forEach(function(s){ state.stats[s.id] = s.count; });
+  function resetRepCounts(){
+    state.repCounts = {};
+    Object.keys(YARD_REP).forEach(function(destId){
+      state.repCounts[destId] = {};
+      YARD_REP[destId].forEach(function(item){
+        state.repCounts[destId][item.id] = item.count;
+      });
+    });
+  }
+  resetRepCounts();
   PACKET_WARNINGS.forEach(function(w){ state.warningConfirmed[w.id] = w.confirmed; });
 
   var $ = function(sel){ return document.querySelector(sel); };
@@ -689,9 +795,7 @@
   function go(stepId, skipScroll){
     if (stepId === "waiting" && state.step !== "waiting"){
       state.waitingFrom = state.step;
-      $("#waitingBackLabel").textContent =
-        state.waitingFrom === "packet" ? "Back to packet" :
-        state.waitingFrom === "navigate" ? "Back to navigation" : "Back";
+      $("#waitingBackLabel").textContent = "Back to packet";
       drawQuestion();
     }
     state.step = stepId;
@@ -700,14 +804,13 @@
     });
     ctaBar.classList.toggle("show", stepId === "packet");
     if (stepId === "packet") renderPacket();
-    if (stepId === "navigate") renderNavigate();
-    if (stepId === "waiting") startWaiting();
+    if (stepId === "waiting") renderRoastPage();
     viewport.scrollTop = 0;
   }
   document.querySelectorAll("[data-go]").forEach(function(el){
     el.addEventListener("click", function(){ go(el.dataset.go); });
   });
-  $("#waitingBack").addEventListener("click", function(){ go(state.waitingFrom || "navigate"); });
+  $("#waitingBack").addEventListener("click", function(){ go("packet"); });
 
   /* ---------------- Search / destinations ---------------- */
   function renderDestinations(filter){
@@ -867,18 +970,31 @@
     });
   }
 
-  /* ---------------- Navigate ---------------- */
-  function renderNavigate(){
+  /* ---------------- Pin + roast page ---------------- */
+  function renderPin(){
     var d = state.dest;
-    $("#navPinName").textContent = d.name + " — truck entrance";
-    $("#navPinCoords").textContent = d.coords + " · off " + d.road;
+    var nameEl = $("#roastYardName");
+    nameEl.textContent = d.name;
+    nameEl.classList.toggle("long-name", d.name.length > 24);
+    $("#roastStatusText").textContent =
+      d.traffic.level === "slow" ? "Slow near the gate" :
+      d.traffic.level === "heavy" ? "Jam at the gate" : "Approach clear";
+    $("#roastStatusDot").className = "status-dot" +
+      (d.traffic.level === "slow" ? " slow" : d.traffic.level === "heavy" ? " heavy" : "");
+    $("#gpsBtn").setAttribute("aria-label",
+      "Open the truck entrance pin in maps, off " + d.road);
   }
   $("#gpsBtn").addEventListener("click", function(){
-    toast("<b>Gate pin ready:</b> " + esc(state.dest.name) + " truck entrance.");
+    var m = state.dest.coords.match(/(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+    if (m){
+      window.open("https://www.google.com/maps/dir/?api=1&destination=" + m[1] + "," + m[2], "_blank", "noopener");
+    }
+    toast("<b>Gate pin sent to maps:</b> " + esc(state.dest.name) + " truck entrance. This page stays right here for when you're waiting.");
   });
   $("#saveBtn").addEventListener("click", function(){
     state.saved = true;
     $("#saveArr").textContent = "✓";
+    $("#saveLabel").textContent = "Saved";
     toast("<b>Saved.</b> Packet is on the phone for the gate — signal or no signal.");
   });
   $("#copyBtn").addEventListener("click", function(){
@@ -901,21 +1017,6 @@
     }
   });
 
-  /* ---------------- Arrived page ---------------- */
-  var waitInterval = null;
-  function startWaiting(){
-    $("#waitHeadPlace").textContent = state.dest.name;
-    if (!state.waitStart){
-      state.waitStart = Date.now();
-      waitInterval = setInterval(function(){
-        var s = Math.floor((Date.now() - state.waitStart) / 1000);
-        var mm = String(Math.floor(s/60)).padStart(2,"0"), ss = String(s%60).padStart(2,"0");
-        var el = $("#waitClock"); if (el) el.textContent = mm + ":" + ss;
-      }, 1000);
-    }
-    renderArrived();
-  }
-
   function drawQuestion(){
     var pick = QUESTION_POOL[Math.floor(Math.random() * QUESTION_POOL.length)];
     state.question = {
@@ -926,76 +1027,106 @@
     state.questionAnswer = null;
   }
 
-  function nextBenchmark(count){
-    var step = count >= 100 ? 50 : 10;
-    return Math.ceil((count + 1) / step) * step;
-  }
-  function benchmarkProgress(count){
-    var next = nextBenchmark(count);
-    var step = count >= 100 ? 50 : 10;
-    var prev = next - step;
-    return Math.round(((count - prev) / step) * 100);
+  function repItems(){ return YARD_REP[state.dest.id] || []; }
+  function repCount(item){ return state.repCounts[state.dest.id][item.id]; }
+  function repProgress(item){
+    return Math.min(100, Math.max(4, Math.round((repCount(item) / item.benchmark) * 100)));
   }
 
-  function trophyStripHTML(){
-    var rows = STATS.filter(function(s){ return s.trophy; }).map(function(s){
-      var count = state.stats[s.id];
-      return '<div class="trophy-row">' +
-        '<span class="trophy-ico">' + ICONS.trophy + '</span>' +
-        '<span class="grow"><span class="t-name">' + esc(s.trophy) + ': ' + count + ' — ' + esc(s.rank) + '</span>' +
-        '<span class="t-sub" style="display:block">Next benchmark: ' + nextBenchmark(count) + '</span>' +
-        '<span class="trophy-progress" style="display:block"><i style="width:' + benchmarkProgress(count) + '%"></i></span></span>' +
-        '<span class="t-count" data-trophy-count="' + s.id + '">' + count + '</span></div>';
+  /* The yard's badges, right under the name: its top trophies,
+     ring filling toward the benchmark. Earned = filled solid. */
+  function badgeRowHTML(){
+    var badges = repItems().filter(function(i){ return i.top; }).map(function(item){
+      var count = repCount(item);
+      var earned = count >= item.benchmark;
+      var pct = Math.min(100, Math.round((count / item.benchmark) * 100));
+      return '<div class="badge' + (earned ? " earned" : "") + '" role="img" aria-label="' +
+        esc(item.trophy) + ' badge: ' + esc(item.label.toLowerCase()) + ', ' + count +
+        ' of ' + item.benchmark + (earned ? ', earned' : '') + '">' +
+        '<span class="badge-medal" style="--p:' + pct + ';display:grid"><span class="badge-inner">' +
+        ICONS[item.icon] + '</span></span>' +
+        '<span class="badge-name">' + esc(item.trophy) + '</span>' +
+        '<span class="badge-count" style="display:block">' +
+        (earned ? "Earned · " + count : count + " / " + item.benchmark) + '</span></div>';
     }).join("");
-    var spotted = state.stats.spotted2 + state.stats.spotted3;
-    rows += '<div class="trophy-row">' +
-      '<span class="trophy-ico">' + ICONS.eye + '</span>' +
-      '<span class="grow"><span class="t-name">Rookies spotted: ' + spotted + '</span>' +
-      '<span class="t-sub" style="display:block">We were all rookies once. Mostly.</span></span>' +
-      '<span class="t-count">' + spotted + '</span></div>';
-    return '<div class="trophy-strip"><h5>' + ICONS.medal + 'Trophy case</h5>' + rows + '</div>';
+    return '<section class="badge-row" aria-label="This yard\'s badges">' +
+      '<div class="badge-lbl">' + ICONS.trophy + 'This yard is known for</div>' +
+      '<div class="badges">' + badges + '</div></section>';
   }
 
-  function statsHTML(){
-    var tiles = STATS.map(function(s){
-      return '<button type="button" class="stat-tile' + (state.lastStat === s.id ? " just-tapped" : "") + '" data-stat="' + s.id + '" aria-label="' + esc(s.label) + ', tap to add one">' +
-        '<span class="tile-top"><span class="stat-ico">' + ICONS[s.icon] + '</span>' +
-        '<span class="count" data-count="' + s.id + '">' + state.stats[s.id] + '</span></span>' +
-        '<span class="stat-label">' + (s.spotted ? '<span class="spotted">Spotted</span>' : '') + esc(s.label) + '</span>' +
-        '<span class="tap-hint">Tap every time it happens</span></button>';
+  function modeRowHTML(){
+    var mode = state.repMode;
+    return '<div class="mode-row" role="group" aria-label="Roast this yard or give an attaboy">' +
+      '<button type="button" class="mode-btn roast' + (mode === "roast" ? " selected" : "") +
+        '" data-rep-mode="roast" aria-pressed="' + (mode === "roast") + '">' +
+        '<span class="mode-top">' + ICONS.flame + 'Roast</span>' +
+        '<span class="mode-sub">What bit you?</span></button>' +
+      '<button type="button" class="mode-btn attaboy' + (mode === "attaboy" ? " selected" : "") +
+        '" data-rep-mode="attaboy" aria-pressed="' + (mode === "attaboy") + '">' +
+        '<span class="mode-top">' + ICONS.medal + 'Attaboy</span>' +
+        '<span class="mode-sub">What they did right</span></button>' +
+      '</div>';
+  }
+
+  function unlockHTML(){
+    var u = state.lastUnlock;
+    if (!u) return '<div class="trophy-unlock" id="trophyUnlock" role="status"></div>';
+    return '<div class="trophy-unlock show ' + u.mode + '" id="trophyUnlock" role="status">' +
+      '<span class="u-ico">' + (u.mode === "attaboy" ? ICONS.medal : ICONS.trophy) + '</span>' +
+      '<span><span class="u-lbl">' + (u.mode === "attaboy" ? "Attaboy trophy earned" : "Roast trophy earned") + '</span>' +
+      '<span class="u-name" style="display:block">' + esc(u.trophy) + '</span>' +
+      '<span class="u-sub">Just hit ' + u.count + ' — ' + esc(u.label.toLowerCase()) +
+      '. On the yard\'s record now; the next driver sees it first.</span></span></div>';
+  }
+
+  /* The list under the buttons: what this yard is known for, in the
+     selected mode. Tap a row = +1 on the yard's record. */
+  function pickerHTML(){
+    var mode = state.repMode;
+    var items = repItems().filter(function(i){
+      return mode === "roast" ? (i.mode === "roast" || i.mode === "funny") : i.mode === "attaboy";
+    });
+    var rows = items.map(function(item){
+      var count = repCount(item);
+      var tapped = !!state.repTapped[state.dest.id + ":" + item.id];
+      var earned = count >= item.benchmark;
+      return '<button type="button" class="rep-tag ' + item.mode + (tapped ? " tapped" : "") + '" data-rep-tag="' + item.id + '" aria-label="' + esc(item.label) + ', ' + count + ' so far. Tap to add one to this yard">' +
+        '<span class="rep-ico ' + item.mode + '">' + ICONS[item.icon] + '</span>' +
+        '<span class="grow"><span class="t-name">' + esc(item.label) + '</span>' +
+        '<span class="t-sub">' + esc(item.flavor) + '</span>' +
+        '<span class="rep-progress ' + item.mode + '" style="display:block"><i style="width:' + repProgress(item) + '%"></i></span>' +
+        '<span class="t-bench">' + (earned ? 'Trophy earned: ' + esc(item.trophy)
+          : count + ' of ' + item.benchmark + ' earns \u201c' + esc(item.trophy) + '\u201d') + '</span></span>' +
+        '<span class="t-right"><span class="rep-count" data-rep-count="' + item.id + '">' + count + '</span>' +
+        '<span class="t-plus">' + (tapped ? "\u2713 +1" : "+1") + '</span></span></button>';
     }).join("");
-    return '<div class="section-head"><h4>Stats</h4>' +
-      '<p>Tap every time it happens. That\'s the whole job.</p></div>' +
-      '<div class="stats-grid">' + tiles + '</div>' +
-      '<div class="trophy-unlock" id="trophyUnlock" role="status"></div>' +
-      trophyStripHTML();
-  }
-
-  function warnHTML(){
-    var groups = WARN_GROUPS.map(function(g){
-      var tags = g.tags.map(function(t){
-        var on = !!state.reported[t];
-        return '<button type="button" class="warn-tag' + (on ? " reported" : "") + '" data-warn-tag="' + esc(t) + '" aria-pressed="' + on + '">' +
-          ICONS.check + esc(t) + '</button>';
+    var custom = state.customRep.filter(function(c){ return c.mode === mode && c.destId === state.dest.id; })
+      .map(function(c){
+        return '<button type="button" class="rep-tag ' + mode + ' tapped" data-custom-rep="' + esc(c.label) + '">' +
+          '<span class="rep-ico ' + mode + '">' + (mode === "roast" ? ICONS.flame : ICONS.medal) + '</span>' +
+          '<span class="grow"><span class="t-name">' + esc(c.label) + '</span>' +
+          '<span class="t-sub">Yours — first one on the record</span></span>' +
+          '<span class="t-right"><span class="rep-count">1</span><span class="t-plus">\u2713 +1</span></span></button>';
       }).join("");
-      return '<div class="warn-group"><h6>' + esc(g.name) + '</h6><div class="tag-row">' + tags + '</div></div>';
-    }).join("");
-    var custom = state.customWarnings.map(function(t){
-      return '<button type="button" class="warn-tag reported" data-custom-warn="' + esc(t) + '">' + ICONS.check + esc(t) + '</button>';
-    }).join("");
-    var reportedCount = Object.keys(state.reported).filter(function(k){ return state.reported[k]; }).length
-      + state.customWarnings.length;
-    return '<div class="section-head"><h4>Warn the next guy</h4>' +
-      '<p>One tap. It lands in the packet, up top with the restrictions, where he\'ll see it before he\'s in the yard.</p></div>' +
-      groups +
-      (custom ? '<div class="warn-group"><h6>Yours</h6><div class="tag-row">' + custom + '</div></div>' : '') +
+    var tappedCount = Object.keys(state.repTapped).filter(function(k){
+      return k.indexOf(state.dest.id + ":") === 0 && state.repTapped[k];
+    }).length + state.customRep.filter(function(c){ return c.destId === state.dest.id; }).length;
+    return '<p class="list-intro">' + (mode === "roast"
+        ? "<b>Tap what happened.</b> Goes on the yard's record for the next driver."
+        : "<b>Tap what they did right.</b> Attaboys get shared with the yard.") +
+      '</p>' +
+      unlockHTML() +
+      '<div class="rep-tags">' + rows + custom + '</div>' +
       '<div class="inline-form">' +
-        '<input class="note-input" id="warnOther" type="text" placeholder="Something else? Say it plain." aria-label="Something else to warn the next driver about">' +
-        '<button type="button" id="warnOtherBtn">Warn him</button></div>' +
-      '<div class="reported-count" id="reportedCount">' +
-        (reportedCount
-          ? '<b>' + reportedCount + ' warning' + (reportedCount === 1 ? "" : "s") + ' reported</b> at ' + esc(state.dest.name) + '. The next guy owes you one.'
-          : 'Nothing reported yet at ' + esc(state.dest.name) + '.') +
+        '<input class="note-input" id="repOther" type="text" placeholder="' +
+          (mode === "roast" ? "Something else? Say it plain." : "Something else they did right?") +
+          '" aria-label="Add your own ' + mode + '">' +
+        '<button type="button" id="repOtherBtn" class="' + (mode === "roast" ? "roast-add" : "") + '">' +
+          (mode === "roast" ? "Add roast" : "Add attaboy") + '</button></div>' +
+      '<div class="reported-count">' +
+        (tappedCount
+          ? '<b>' + tappedCount + ' on the record</b> from you at ' + esc(state.dest.name) + '. The next guy owes you one.'
+          : 'Nothing from you yet at ' + esc(state.dest.name) + '. Waiting anyway — might as well.') +
       '</div>';
   }
 
@@ -1009,7 +1140,7 @@
         (chosen ? '<span class="tick">✓</span>' : '') + '</button>';
     }).join("");
     return '<div class="section-head"><h4>' + esc(q.q) + '</h4>' +
-      '<p>One question. Fresh every check-in.</p></div>' +
+      '<p>One question while you wait. Fresh every check-in.</p></div>' +
       '<div class="answers">' + opts + '</div>' +
       '<div class="q-thanks' + (state.questionAnswer ? " show" : "") + '" id="qThanks">' +
         (state.questionAnswer ? 'Logged: <b>“' + esc(state.questionAnswer) + '”</b> — the next guy sees it before he rolls in.' : '') +
@@ -1034,10 +1165,16 @@
       '<button class="big-btn" type="button" id="noteBtn">Add it to the packet</button>';
   }
 
+  function renderRoastPage(){
+    renderPin();
+    renderArrived();
+  }
+
   function renderArrived(){
     $("#arrivedBody").innerHTML =
-      statsHTML() +
-      warnHTML() +
+      badgeRowHTML() +
+      modeRowHTML() +
+      pickerHTML() +
       questionHTML() +
       anythingHTML() +
       '<div class="skip-zone">' +
@@ -1046,73 +1183,72 @@
         '<button type="button" class="ghost-btn" id="againBtn">Start over</button>' +
       '</div>';
     bindArrived();
+    if (state.lastRepTap){
+      document.querySelectorAll('[data-rep-count="' + state.lastRepTap + '"]').forEach(function(el){
+        el.classList.add("pop");
+      });
+      state.lastRepTap = null;
+    }
   }
 
   function bindArrived(){
-    /* stats counters */
-    document.querySelectorAll("[data-stat]").forEach(function(tile){
-      tile.addEventListener("click", function(){
-        var id = tile.dataset.stat;
-        var stat = STATS.find(function(s){ return s.id === id; });
-        state.stats[id]++;
-        var count = state.stats[id];
-        var countEl = tile.querySelector("[data-count]");
-        countEl.textContent = count;
-        countEl.classList.remove("pop");
-        void countEl.offsetWidth;
-        countEl.classList.add("pop");
-        state.lastStat = id;
-        document.querySelectorAll("[data-stat]").forEach(function(t){
-          t.classList.toggle("just-tapped", t === tile);
-        });
-        /* refresh trophy strip counts without losing scroll */
-        var strip = document.querySelector(".trophy-strip");
-        if (strip){
-          var tmp = document.createElement("div");
-          tmp.innerHTML = trophyStripHTML();
-          strip.replaceWith(tmp.firstChild);
-        }
-        if (count % 10 === 0){
-          var unlock = $("#trophyUnlock");
-          var name = stat.trophy ? stat.trophy : stat.label;
-          unlock.innerHTML =
-            '<span class="u-ico">' + ICONS.trophy + '</span>' +
-            '<span><span class="u-lbl">Trophy unlocked</span>' +
-            '<span class="u-name" style="display:block">' + esc(name) + ': ' + count + '</span>' +
-            '<span class="u-sub">' + (stat.rank ? esc(stat.rank) + '. ' : '') + 'Screenshot it. You earned the bragging rights.</span></span>';
-          unlock.classList.remove("show");
-          void unlock.offsetWidth;
-          unlock.classList.add("show");
-          toast("<b>Trophy unlocked:</b> " + esc(name) + " — " + count + ".");
-        }
+    /* roast / attaboy buttons: swap the list right underneath, in place */
+    document.querySelectorAll("[data-rep-mode]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if (state.repMode === btn.dataset.repMode) return;
+        state.repMode = btn.dataset.repMode;
+        var y = viewport.scrollTop;
+        renderArrived();
+        viewport.scrollTop = y;
       });
     });
 
-    /* warn tags */
-    document.querySelectorAll("[data-warn-tag]").forEach(function(btn){
+    /* tap a tag = +1 on the yard's record */
+    document.querySelectorAll("[data-rep-tag]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        var t = btn.dataset.warnTag;
-        state.reported[t] = !state.reported[t];
+        var item = repItems().find(function(i){ return i.id === btn.dataset.repTag; });
+        if (!item) return;
+        state.repCounts[state.dest.id][item.id]++;
+        var count = repCount(item);
+        state.repTapped[state.dest.id + ":" + item.id] = true;
+        state.lastRepTap = item.id;
+        if (count === item.benchmark){
+          state.lastUnlock = { mode:item.mode, trophy:item.trophy, count:count, label:item.label };
+          toast("<b>Trophy earned:</b> " + esc(state.dest.name) + " is now “" + esc(item.trophy) + "” — " + count + ".");
+        } else {
+          toast(item.mode === "attaboy"
+            ? "<b>Attaboy logged:</b> " + esc(item.label) + " — " + count + " at " + esc(state.dest.name) + "."
+            : "<b>Roasted:</b> " + esc(item.label) + " — " + count + " at " + esc(state.dest.name) + ". Next guy's warned.");
+        }
+        var y = viewport.scrollTop;
         renderArrived();
-        if (state.reported[t]) toast("<b>Reported:</b> “" + esc(t) + "” — in the packet for the next guy.");
+        viewport.scrollTop = y;
       });
     });
-    document.querySelectorAll("[data-custom-warn]").forEach(function(btn){
+    document.querySelectorAll("[data-custom-rep]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        var t = btn.dataset.customWarn;
-        state.customWarnings = state.customWarnings.filter(function(x){ return x !== t; });
+        var label = btn.dataset.customRep;
+        state.customRep = state.customRep.filter(function(c){
+          return !(c.label === label && c.destId === state.dest.id);
+        });
+        var y = viewport.scrollTop;
         renderArrived();
+        viewport.scrollTop = y;
       });
     });
-    $("#warnOtherBtn").addEventListener("click", function(){
-      var input = $("#warnOther"), v = input.value.trim();
-      if (!v){ toast("Type the warning first — plain words."); input.focus(); return; }
-      state.customWarnings.push(v);
+    $("#repOtherBtn").addEventListener("click", function(){
+      var input = $("#repOther"), v = input.value.trim();
+      if (!v){ toast("Type it first — plain words."); input.focus(); return; }
+      state.customRep.push({ mode:state.repMode, destId:state.dest.id, label:v });
+      var y = viewport.scrollTop;
       renderArrived();
-      toast("<b>Reported:</b> “" + esc(v) + "” — in the packet for the next guy.");
+      viewport.scrollTop = y;
+      toast(state.repMode === "roast"
+        ? "<b>Roasted:</b> “" + esc(v) + "” — on the yard's record."
+        : "<b>Attaboy logged:</b> “" + esc(v) + "” — the yard hears about this one.");
     });
-    $("#warnOther").addEventListener("keydown", function(e){
-      if (e.key === "Enter") $("#warnOtherBtn").click();
+    $("#repOther").addEventListener("keydown", function(e){
+      if (e.key === "Enter") $("#repOtherBtn").click();
     });
 
     /* rotating question */
@@ -1120,7 +1256,9 @@
       btn.addEventListener("click", function(){
         var o = state.question.options[Number(btn.dataset.qOpt)];
         state.questionAnswer = o.v;
+        var y = viewport.scrollTop;
         renderArrived();
+        viewport.scrollTop = y;
       });
     });
     $("#ownLineBtn").addEventListener("click", function(){
@@ -1167,15 +1305,14 @@
   function restart(){
     state.dest = DESTINATIONS[0]; state.destChosen = false;
     state.note = ""; state.saved = false;
-    state.reported = {}; state.customWarnings = [];
+    state.repTapped = {}; state.customRep = [];
+    state.repMode = "roast"; state.lastUnlock = null; state.lastRepTap = null;
+    resetRepCounts();
     state.warningVotes = {};
     PACKET_WARNINGS.forEach(function(w){ state.warningConfirmed[w.id] = w.confirmed; });
-    STATS.forEach(function(s){ state.stats[s.id] = s.count; });
-    state.question = null; state.questionAnswer = null; state.lastStat = null;
-    state.waitStart = null;
-    if (waitInterval){ clearInterval(waitInterval); waitInterval = null; }
-    $("#waitClock").textContent = "00:00";
+    state.question = null; state.questionAnswer = null;
     $("#saveArr").textContent = "↓";
+    $("#saveLabel").textContent = "Save for arrival";
     $("#searchInput").value = "";
     renderDestinations("");
     go("scan");
