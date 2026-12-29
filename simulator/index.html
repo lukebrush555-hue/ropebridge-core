@@ -24,8 +24,6 @@
   header{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:2px 4px 10px; }
   .kicker{ font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--muted); }
   .kicker b{ color:var(--ink); }
-  .score{ font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .score b{ color:var(--accent); font-size:16px; }
   .sections{ display:flex; flex-wrap:wrap; gap:6px; padding:0 2px 8px; }
   .sec-tab{
     appearance:none; border:1.5px solid var(--line); background:transparent; color:var(--muted);
@@ -95,7 +93,6 @@
     content:""; position:absolute; left:18.5px; top:50%; width:5px; height:10px;
     border:solid #fff; border-width:0 2.5px 2.5px 0; transform:translateY(-62%) rotate(45deg);
   }
-  .opt .abbr{ color:var(--muted); font-weight:700; font-size:12px; letter-spacing:.06em; }
   .opt.locked{ cursor:default; }
   .opt.hit{ border-color:var(--accent); background:var(--green-bg); }
   .opt.missed{ border-color:var(--amber); background:var(--amber-bg); }
@@ -108,7 +105,10 @@
   .feedback{ display:none; margin-top:14px; border-radius:16px; padding:14px 16px; font-size:14.5px; line-height:1.5; }
   .feedback.show{ display:block; }
   .feedback.good{ background:var(--green-bg); }
-  .feedback.bad{ background:var(--amber-bg); }
+  .feedback.bad{ background:var(--red-bg); }
+  .feedback .outcome{ font-size:34px; font-weight:900; letter-spacing:.03em; line-height:1.1; margin-bottom:8px; }
+  .feedback.good .outcome{ color:#0b6b3a; }
+  .feedback.bad .outcome{ color:var(--red); }
   .feedback .say{ font-weight:700; }
   .feedback .oddball{ margin-top:8px; color:#7c4a03; }
   .feedback .oddball b{ color:var(--amber); letter-spacing:.06em; font-size:11px; }
@@ -122,8 +122,6 @@
   .btn.primary:disabled{ background:#c9d4c9; border-color:#c9d4c9; cursor:default; }
   .btn.next{ display:none; background:var(--ink); border-color:var(--ink); color:#fff; flex:1; }
   .btn.next.show{ display:block; }
-  .legend{ color:var(--muted); font-size:12.5px; padding:14px 6px 0; line-height:1.6; }
-  .legend b{ color:var(--ink); }
   #err{
     display:none; position:fixed; inset:auto 14px 14px 14px; z-index:9;
     background:var(--red-bg); color:var(--red); border-radius:14px; padding:14px 16px; font-size:14px;
@@ -153,7 +151,6 @@
 <div class="wrap">
   <header>
     <div class="kicker"><b id="kickerSection">SUSPENSION</b> &nbsp;·&nbsp; PTI TRIAL</div>
-    <div class="score">Exact scripts <b id="score">0 / 29</b></div>
   </header>
   <nav class="sections" id="sections" aria-label="Sections"></nav>
   <nav class="parts" id="parts" aria-label="Parts"></nav>
@@ -175,12 +172,6 @@
       </div>
     </section>
   </div>
-  <p class="legend">
-    <b>PMS</b> properly mounted and secured &nbsp;·&nbsp;
-    <b>nCB</b> not cracked or broken &nbsp;·&nbsp;
-    <b>nBBC</b> not bent, broken, or cracked<br>
-    Ghosted parts are context only. The flashing part is the one you&rsquo;re inspecting.
-  </p>
 </div>
 <div id="err"></div>
 <script>
@@ -359,11 +350,9 @@ var SECTIONS = [
     cam:[[-3.9,1.9,3.9],[-1.35,0.95,0.25]] }
 ]}
 ];
-var TOTAL = SECTIONS.reduce(function(a,s){ return a + s.parts.length; }, 0);
-
 /* ---------------- Quiz state ---------------- */
 var curSec = 0, current = 0, selected = {}, checked = false;
-var doneExact = {}, doneAny = {};
+var doneAny = {};
 var sectionsEl = document.getElementById('sections');
 var partsEl = document.getElementById('parts');
 var optionsEl = document.getElementById('options');
@@ -401,7 +390,7 @@ function renderChips(){
 
 function phraseLabel(id){
   var p = PHRASES[id];
-  return p.text + (p.abbr ? ' <span class="abbr">' + p.abbr + '</span>' : '');
+  return p.text;
 }
 
 function renderOptions(){
@@ -454,8 +443,6 @@ checkBtn.addEventListener('click', function(){
   Object.keys(selected).forEach(function(id){ if (selected[id] && p.correct.indexOf(id) < 0) wrong.push(id); });
   var exact = missed.length === 0 && wrong.length === 0;
   doneAny[key()] = true;
-  if (exact) doneExact[key()] = true; else delete doneExact[key()];
-  document.getElementById('score').textContent = Object.keys(doneExact).length + ' / ' + TOTAL;
   renderChips();
   Array.prototype.forEach.call(optionsEl.children, function(b){
     var id = b.dataset.id;
@@ -469,8 +456,8 @@ checkBtn.addEventListener('click', function(){
   }).join('. ') + '.');
   feedbackEl.className = 'feedback show ' + (exact ? 'good' : 'bad');
   feedbackEl.innerHTML =
-    '<div>' + (exact ? 'Exact script. ' : 'Not quite. ') +
-    '<span class="say">Say: ' + script + '</span></div>' +
+    '<div class="outcome">' + (exact ? '\u2713 CORRECT' : '\u2717 WRONG') + '</div>' +
+    '<div><span class="say">Say: ' + script + '</span></div>' +
     '<div class="oddball"><b>ODDBALL CHECK</b><br>' + p.oddball + '</div>';
   checkBtn.style.display = 'none';
   nextBtn.className = 'btn next show';
